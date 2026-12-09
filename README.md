@@ -23,6 +23,7 @@ Live at **https://orwa-salim.github.io** (GitHub Pages, served from the `main` b
 |---|---|
 | `index.html` | The whole site: HTML, CSS and JavaScript in one file |
 | `photo.jpg` | Profile photo (440 x 440) |
+| `favicon.png`, `apple-touch-icon.png` | Browser tab and home-screen icons, made from the photo |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
 | `README.md` | This file |
 
