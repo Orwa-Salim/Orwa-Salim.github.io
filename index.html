@@ -1,351 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Dev Orwa Salim</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/logo.jpg" rel="icon">
-  <link href="assets/img/logo.jpg" rel="apple-touch-icon">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orwa Bafaqeer · DevOps</title>
+<meta name="description" content="A personal business profile page for a senior DevOps and platform engineer: photo, this year's highlights, experience timeline, skills, writing, workshop and certifications. The deep navy hero has a drifting network background, a typed job title, and social media accounts orbiting the portrait like pods around a cluster. Also a portfolio, résumé site or personal landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* VOICE: confident, precise, an engineer's executive calling card.
+   IDEA: a cluster control plane at night: the person is the core node, social accounts are pods in orbit, the background is a live network mesh.
+   PICTURE: portrait inside a rotating gradient ring, account nodes orbiting with flowing links, mesh drifting behind.
+   COLOUR and TYPE: deep navy #06122e field, electric blue #3b82f6 with cyan #38bdf8 accent, white; Space Grotesk 600 + Inter.
+   LAYOUT: full-bleed navy hero with stats, then datasheet panels on white (or night navy), navy contact band to close. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070d1c);--ink:light-dark(#0b1224,#e7ecf7);--mute:light-dark(#4b5670,#97a3bf);--zone:light-dark(#f3f6fc,#0c1529);--line:light-dark(#dde4f2,#1c2742);--navy:#06122e;--navy2:#0b2257;--blue:#3b82f6;--cyan:#38bdf8;--acc:light-dark(#1d4ed8,#60a5fa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{display:block;color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px}
+.hd{margin-bottom:36px}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:20}
+nav{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .3s,box-shadow .3s}
+nav.s{background:rgba(6,18,46,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav .wrap{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px max(5vw,16px)}
+nav b{font-family:"Space Grotesk";font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+nav b img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.5)}
+nav a{text-decoration:none;opacity:.8;padding:8px 2px;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--cyan);transform:scaleX(0);transition:transform .3s}
+nav a:hover,nav a:focus-visible{opacity:1}nav a:hover::after,nav a:focus-visible::after{transform:none}
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% 20%,#123276 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding-top:clamp(96px,11vw,140px);overflow:hidden;isolation:isolate}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:live 2s infinite}
+.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:1;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(90deg,#fff 30%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{font:600 clamp(19px,2.2vw,26px)/1.3 "Space Grotesk";margin:18px 0 6px;color:var(--cyan);min-height:1.3em}
+.type::after{content:"";display:inline-block;width:2px;height:1em;background:var(--cyan);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+.role{font-size:clamp(16px,1.6vw,18px);margin:14px 0 26px;color:#c9d4ee;max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.tags span{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);border-radius:8px;padding:5px 12px;font-size:14px;color:#dbe4fa}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;box-shadow:0 10px 30px rgba(59,130,246,.35);transition:transform .25s,box-shadow .25s}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.btn:hover::before{transform:translateX(100%)}
+.btn.o{background:transparent;border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,.node:focus-visible,.soc a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+/* orbit */
+.orbit{container-type:inline-size;position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:40px;border-radius:50%;border:1px dashed rgba(147,197,253,.35);animation:spin 50s linear infinite}
+.ring.r2{inset:24%;border:1px solid rgba(147,197,253,.15);animation-duration:30s;animation-direction:reverse}
+.ring.r2::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.core{position:absolute;inset:31%;border-radius:50%;padding:6px;background:conic-gradient(from var(--g,0deg),var(--blue),var(--cyan),#a5b4fc,var(--blue));animation:hue 6s linear infinite;box-shadow:0 0 60px rgba(56,189,248,.35),0 24px 60px rgba(0,0,0,.45)}
+.core img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--navy)}
+.core::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--cyan);opacity:0;animation:ping 3.2s ease-out infinite}
+@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
+.slot{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
+.ring .slot{--r:calc(50cqw - 40px)}
+.node{position:absolute;width:68px;height:68px;margin:-34px;border-radius:20px;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:28px;background:var(--c);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3);animation:spin 50s linear infinite reverse;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.node .lb{position:absolute;top:calc(100% + 10px);font:600 13px/1 Inter;white-space:nowrap;background:#fff;color:var(--navy);padding:7px 10px;border-radius:7px;opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none}
+.node:hover,.node:focus-visible{transform:scale(1.18)}.node:hover .lb,.node:focus-visible .lb{opacity:1;transform:none}
+.orbit:hover .ring,.orbit:hover .node,.orbit:hover .links,.orbit:focus-within .ring,.orbit:focus-within .node,.orbit:focus-within .links{animation-play-state:paused}
+.links{position:absolute;inset:40px;width:calc(100% - 80px);height:calc(100% - 80px);pointer-events:none;animation:spin 50s linear infinite}
+.links line{stroke:url(#lg);stroke-width:1.4;stroke-dasharray:3 9;animation:flow 1.4s linear infinite}
+.enter{opacity:0;transform:scale(.85);animation:pop 1.1s .3s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes spin{to{rotate:360deg}}
+@keyframes hue{to{--g:360deg}}
+@keyframes ping{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes blink{50%{opacity:0}}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .wrap>div:first-child>*{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.4s}.hero .wrap>div:first-child>*:nth-child(6){animation-delay:.5s}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.stats div{padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.stats b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk";background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:#b8c4e2;font-size:14px}
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.p{position:relative;background:var(--zone);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.lift:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 20px 40px light-dark(rgba(29,78,216,.12),rgba(0,0,0,.45))}
+.about{grid-column:span 7;font-size:17px}.about p{margin:0 0 14px;max-width:62ch}
+.focus{grid-column:span 5}.focus ul{list-style:none;padding:0;margin:14px 0 0}.focus li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}.focus li i{color:var(--acc);font-size:14px}
+/* timeline */
+.tl{position:relative;padding-inline-start:34px}
+.tl::before,.tl .fill{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:0;width:2px;background:var(--line)}
+.tl .fill{background:linear-gradient(var(--blue),var(--cyan));transform-origin:top;transform:scaleY(var(--f,0));transition:transform .2s linear}
+.job{position:relative;padding:0 0 38px}
+.job::before{content:"";position:absolute;inset-inline-start:-34px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.job.now::before{background:var(--acc);box-shadow:0 0 0 6px light-dark(rgba(29,78,216,.15),rgba(96,165,250,.2))}
+.job .when{color:var(--mute);font-size:14px;margin:4px 0 10px;white-space:nowrap}
+.job ul{margin:0;padding-inline-start:18px;color:var(--mute);max-width:75ch}.job li{margin-bottom:4px}
+.co{display:flex;align-items:center;gap:14px;margin-bottom:30px}.co .lg{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;display:grid;place-items:center;font:700 20px "Space Grotesk"}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.hl .p>i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--blue));margin-bottom:16px}
+.hl ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15px}.hl li{margin-bottom:6px}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.sk h3 i{color:var(--acc);margin-inline-end:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:14px;transition:border-color .2s,color .2s}
+.chips span:hover{border-color:var(--acc);color:var(--acc)}
+/* writing */
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.post{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.post small{color:var(--acc);font-weight:600}.post p{margin:0;color:var(--mute);font-size:15px}.post .go{margin-top:auto;padding-top:6px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.certs .p{display:flex;gap:16px;align-items:flex-start}.certs .p>i{font-size:22px;color:var(--acc);margin-top:2px}
+.certs small{color:var(--mute);display:block;margin-top:6px}
+/* contact */
+.contact{position:relative;background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;text-align:center;overflow:hidden}
+.contact img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);margin-bottom:20px;box-shadow:0 0 40px rgba(56,189,248,.4)}
+.contact p{max-width:52ch;margin:16px auto 34px;color:#c9d4ee}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+.soc a{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 22px 0 10px;border-radius:16px;background:rgba(255,255,255,.06);text-decoration:none;border:1px solid rgba(255,255,255,.14);transition:background .3s,transform .3s,border-color .3s}
+.soc a:hover{background:rgba(255,255,255,.12);border-color:var(--cyan);transform:translateY(-4px)}
+.soc i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);font-size:20px;transition:transform .4s}
+.soc a:hover i{transform:rotate(-8deg) scale(1.08)}
+.soc span{text-align:start;line-height:1.25}.soc small{display:block;color:#a9b6d6}
+footer{text-align:center;padding:24px;color:var(--mute);font-size:14px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}.rv.in{opacity:1;transform:none}
+.rv.in.lift:hover{transform:translateY(-5px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{width:min(100%,440px)}.about,.focus{grid-column:span 12}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .nl{display:none}.node{width:54px;height:54px;margin:-27px;font-size:22px;border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.enter,.hero .wrap>div:first-child>*{opacity:1;transform:none}html{scroll-behavior:auto}#mesh{display:none}}
+</style>
 </head>
-
 <body>
+<div class="bar" id="bar"></div>
+<nav id="nav"><div class="wrap"><b><img src="photo.jpg" alt="">Orwa Bafaqeer</b><span class="nl" style="display:contents"><a href="#about">About</a><a href="#work">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#writing">Writing</a></span><a href="#contact">Contact</a></div></nav>
 
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <h1 class="logo"><a href="index.html">Dev-Orwa Salim</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a> -->
-
-      <nav id="navbar" class="navbar">
-        <ul style="display: flex; gap: 8px; align-items: center; font-weight: 500;">
-          <li><a class="nav-link scrollto active" href="#hero"><i class="bi bi-house-door" style="margin-right:4px;"></i>Home</a></li>
-          <li><a class="nav-link scrollto" href="#about"><i class="bi bi-person" style="margin-right:4px;"></i>About</a></li>
-          <li><a class="nav-link scrollto" href="#skills"><i class="bi bi-lightbulb" style="margin-right:4px;"></i>Skills</a></li>
-          <li><a class="nav-link scrollto" href="#services"><i class="bi bi-award" style="margin-right:4px;"></i>Certificates</a></li>
-          <li><a class="nav-link scrollto" href="#work"><i class="bi bi-briefcase" style="margin-right:4px;"></i>Work</a></li>
-          <li><a class="nav-link scrollto" href="#contact"><i class="bi bi-envelope" style="margin-right:4px;"></i>Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <div id="hero" class="hero route bg-image" style="background-image: url(assets/img/hero-bg.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="hero-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <p class="display-6 color-d">Dev</p>
-          <h1 class="hero-title mb-4">Orwa Salim Bafaqeer</h1>
-          <p class="hero-subtitle"><span class="typed"
-              data-typed-items="Senior DevOps Engineer"></span></p>
-          <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More&nbsp;&nbsp;&nbsp;<span class="bi bi-three-dots"></span></a></p>
-          <p class="pt-3"><a class="btn btn-success btn js-scroll px-4" href="./assets/files/OrwaSeniorDevOps.pdf" target="_blank" role="button">Download CV&nbsp;&nbsp;&nbsp;<span class="bi bi-download"></span></a></p>
-        </div>
+<header class="band hero">
+  <canvas id="mesh" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Senior DevOps Engineer at Jisr | جسر · Riyadh, Saudi Arabia</span>
+      <h1>Hi, I'm <span>Orwa Bafaqeer</span></h1>
+      <div class="type" id="type" aria-label="Senior DevOps, DevSecOps, Platform and SRE Engineer">Senior DevOps Engineer</div>
+      <p class="role">I build secure, reliable cloud platforms on AWS and GCP, with AI agents, disaster recovery and GitOps, so engineering teams ship with confidence.</p>
+      <div class="tags"><span>AI agents</span><span>DevSecOps</span><span>Disaster recovery</span><span>Kubernetes</span><span>Terraform</span><span>Argo CD</span><span>AWS</span><span>GCP</span></div>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/orwa-bafaqeer/"><i class="fa-brands fa-linkedin-in"></i>Connect on LinkedIn</a>
+        <a class="btn o" href="mailto:orwasalim@gmail.com"><i class="fa-solid fa-envelope"></i>orwasalim@gmail.com</a>
+        <a class="btn o" href="#experience">View experience <i class="fa-solid fa-arrow-down"></i></a>
       </div>
     </div>
-  </div><!-- End Hero Section -->
-
-  <main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about-mf sect-pt4 route">
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="row">
-                    <div class="col-sm-6 col-md-5">
-                      <div class="about-img">
-                        <img src="assets/img/testimonial-2.jpg" class="img-fluid rounded b-shadow-a" alt="">
-                      </div>
-                    </div>
-                    <div class="col-sm-6 col-md-7">
-                      <div class="about-info">
-                        <p><span class="title-s">Name: </span> <span>Orwa Salim Bafaqeer</span></p>
-                        <p><span class="title-s">Profile: </span> <span>Senior DevOps Engineer</span></p>
-                        <p><span class="title-s">Email: </span> <a
-                            href="mailto: orwasalim@gmail.com" target="_blank">orwasalim@gmail.com</a></p>
-                        <p><span class="title-s">Birth Day: </span> <span>21 / 3 / 1998</span></p>
-                        <p><span class="title-s">GitHub: </span> <a
-                          href="https://github.com/Orwa-Salim" target="_blank">Orwa-Salim</a></p>
-                        <p><span class="title-s">LinkedIn: </span> <a
-                          href="https://www.linkedin.com/in/orwa-bafaqeer" target="_blank">Orwa Bafaqeer</a></p>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-                <div class="col-md-6">
-                  <div class="about-me pt-4 pt-md-0">
-                    <div class="title-box-2">
-                      <h5 class="title-left" style="font-weight: 700; letter-spacing: 1px;">About Me</h5>
-                    </div>
-                    <div style="background: #f8f9fa; border-radius: 12px; padding: 22px 20px 18px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.05);">
-                      <p style="font-size: 1.08rem; color: #222; margin-bottom: 16px;">
-                        <span style="font-size:1.2rem; font-weight:600; color:#0d6efd;">Senior DevOps Engineer</span> with a proven track record of architecting, automating, and optimizing mission-critical deployments in multi-cloud environments (AWS, GCP, Oracle Cloud).<br>
-                        <span style="color:#198754; font-weight:500;">Expert in:</span> Infrastructure as Code (Terraform), Kubernetes platform engineering, and CI/CD pipeline design.<br>
-                        <span style="color:#dc3545; font-weight:500;">Security-focused:</span> Skilled in implementing robust security, identity, and compliance controls across cloud and on-premises systems.<br>
-                        <span style="color:#6f42c1; font-weight:500;">Automation-driven:</span> Adept at scripting (Bash, Python) and leveraging GitOps, enabling rapid, reliable, and repeatable software delivery.<br>
-                      </p>
-                      <ul style="list-style: disc inside; color: #444; font-size: 1.04rem; margin-bottom: 0;">
-                        <li>Designed and managed scalable, highly available infrastructure for fast-growing organizations.</li>
-                        <li>Built and maintained secure CI/CD pipelines, empowering teams to deploy with confidence.</li>
-                        <li>Led Kubernetes adoption, ensuring resilient, automated, and observable platforms.</li>
-                        <li>Mentored engineers and championed DevOps best practices across teams.</li>
-                      </ul>
-                      <p style="margin-top: 16px; color: #555; font-size: 1.01rem;">
-                        <span style="font-weight:500; color:#0d6efd;">Mission:</span> To bridge the gap between development and operations, delivering secure, scalable, and efficient solutions that drive business success.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="row"></div>
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills-mf sect-pt4 route">
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="box-shadow-full">
-              <h4 style="font-weight: 700; margin-bottom: 22px; color: #222; letter-spacing: 1px; font-size: 1.5rem;">Professional Skills</h4>
-              <div style="margin-bottom: 18px;">
-                <span style="font-size: 1.25rem; font-weight: 600; color: #0d6efd;">🔧 Core DevOps &amp; Cloud Skills</span>
-                <ol style="margin-top: 10px; margin-bottom: 0; padding-left: 22px;">
-                  <li style="margin-bottom: 8px;"><b>Cloud Infrastructure Architecture (AWS &amp; GCP):</b> Designing, standardizing, and operating production-grade multi-cloud environments with security, scalability, and cost awareness.</li>
-                  <li style="margin-bottom: 8px;"><b>Infrastructure as Code (Terraform):</b> Building reusable, versioned, and auditable infrastructure with drift detection and environment parity across AWS and GCP.</li>
-                  <li style="margin-bottom: 8px;"><b>Kubernetes Platform Engineering (EKS &amp; GKE):</b> End-to-end Kubernetes operations including cluster design, upgrades, HA, RBAC, node rotation, and workload reliability.</li>
-                  <li style="margin-bottom: 8px;"><b>GitOps &amp; Continuous Delivery (Argo CD):</b> Managing declarative deployments, environment promotion, and automated rollouts using GitOps best practices.</li>
-                </ol>
-              </div>
-              <hr style="border: none; border-top: 1.5px solid #e0e0e0; margin: 18px 0;">
-              <div style="margin-bottom: 18px;">
-                <span style="font-size: 1.25rem; font-weight: 600; color: #198754;">🚀 Automation, CI/CD &amp; Developer Enablement</span>
-                <ol start="5" style="margin-top: 10px; margin-bottom: 0; padding-left: 22px;">
-                  <li style="margin-bottom: 8px;"><b>CI/CD Pipelines &amp; Developer Self-Service:</b> Designing pipelines, workflows, and templates that empower teams to deploy safely and independently.</li>
-                  <li style="margin-bottom: 8px;"><b>Automation &amp; Scripting (Bash / Serverless):</b> Automating infrastructure, operations, and security workflows using scripts and event-driven cloud functions.</li>
-                  <li style="margin-bottom: 8px;"><b>Containerization (Docker &amp; Docker Compose):</b> Building, optimizing, and maintaining containerized applications for development and production workloads.</li>
-                </ol>
-              </div>
-              <hr style="border: none; border-top: 1.5px solid #e0e0e0; margin: 18px 0;">
-              <div style="margin-bottom: 18px;">
-                <span style="font-size: 1.25rem; font-weight: 600; color: #dc3545;">🔐 Security, Reliability &amp; Operations Excellence</span>
-                <ol start="8" style="margin-top: 10px; margin-bottom: 0; padding-left: 22px;">
-                  <li style="margin-bottom: 8px;"><b>Cloud Security &amp; Identity Management:</b> Implementing secrets management, IRSA, SSO/SAML, WAF protections, and least-privilege access models.</li>
-                  <li style="margin-bottom: 8px;"><b>High Availability &amp; Disaster Recovery Design:</b> Architecting backup, replication, and DR strategies for databases and critical services across environments.</li>
-                  <li style="margin-bottom: 8px;"><b>Reliability Engineering &amp; System Hardening:</b> Improving uptime through monitoring, encryption, traffic tuning, node rotation, and failure-resilient design.</li>
-                </ol>
-              </div>
-              <hr style="border: none; border-top: 1.5px solid #e0e0e0; margin: 18px 0;">
-              <div>
-                <span style="font-size: 1.25rem; font-weight: 600; color: #6f42c1;">🧠 Platform Ownership &amp; Leadership</span>
-                <ol start="11" style="margin-top: 10px; margin-bottom: 0; padding-left: 22px;">
-                  <li style="margin-bottom: 8px;"><b>Observability, Debugging &amp; Root Cause Analysis:</b> Diagnosing complex system issues across cloud, Kubernetes, and networking layers to restore service quickly.</li>
-                  <li style="margin-bottom: 8px;"><b>Mentorship &amp; DevOps Best Practices Leadership:</b> Supporting junior engineers, improving documentation, and driving operational standards across teams.</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Services Section ======= -->
-    <section id="services" class="services-mf pt-5 route">
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="title-box text-center">
-              <h3 class="title-a">
-                Certificates
-              </h3>
-              <div class="line-mf"></div>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico">
-                <span class="ico-circle"><i class="aws"></i></span>
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">AWS Certified Cloud Practitioner</h2>
-                <p class="s-description text-center">
-                  Issuing Organization: A Cloud Guru
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico">
-                <span class="ico-circle"><i class="tcpip"></i></span>
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">Cloud and TCP/IP Pre-Requisite Knowledge</h2>
-                <p class="s-description text-center">
-                  Issuing Organization: DolfinED
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="service-box">
-              <div class="service-ico">
-                <span class="ico-circle"><i class="linux"></i></span>
-              </div>
-              <div class="service-content">
-                <h2 class="s-title">Linux Professional Institute (LPI)</h2>
-                <p class="s-description text-center">
-                  Issuing Organization: Linux Academy
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section><!-- End Services Section -->
-
-    <!-- ======= Testimonials Section ======= -->
-    <div id="work" class="testimonials paralax-mf bg-image sect-pt4 route" style="background-image: url(assets/img/overlay-bg.jpg)">
-       <div class="overlay-mfc"></div>
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-
-            <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-              <div class="swiper-wrapperc">
-
-                <div class="swiper-slide">
-                  <div class="testimonial-box">
-                    <div class="author-test">
-                      <img src="assets/img/JisrLogo.9b7fdbda2.svg" alt="" class="b-shadow-a">
-                      <span class="author hero-title mb-4">Jisr System for Human Resource</span>
-                    </div>
-                    <div class="content-test">
-                      <p class="description lead">
-                        Working as DevOps Engineer since 1/9/2021 till now.
-                      </p>
-                    </div>
-                  </div>
-                </div><!-- End testimonial item -->
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-
-            <div id="testimonial-mf" class="owl-carousel owl-theme">
-          
-        </div> 
-          </div>
-        </div>
-      </div> 
-    </div> <!--End Testimonials Section-->
-
-      <!-- ======= Contact Section ======= -->
-      <section id="contact" class=" sect-pt4 paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(assets/img/overlay-bg.jpg)">
-        <div class="overlay-mf"></div>
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-12">
-              <div class="contact-mf">
-                <div id="contaact" class="box-shadow-full">
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="title-box-2 pt-4 pt-md-0">
-                        <h5 class="title-left">
-                          Get in Touch
-                        </h5>
-                      </div>
-                      <div class="more-info">
-                        <ul class="list-ico">
-                          <!-- <li><span class="bi bi-geo-alt"></span> 329 WASHINGTON ST BOSTON, MA 02108</li> -->
-                          <li><span class="bi bi-phone"></span> 00 967 737 773 872</li>
-                          <li><span class="bi bi-envelope"></span> orwasalim@gmail.com</li>
-                        </ul>
-                      </div>
-                      <div class="socials">
-                        <ul>
-                          <li><a target="_blank" href="https://linkedin.com/in/orwa-salim-bafaqeer-6930a9205"><span
-                                class="ico-circle"><i class="bi bi-linkedin"></i></span></a></li>
-                          <li><a target="_blank" href="https://www.facebook.com/orwaba"><span class="ico-circle"><i
-                                  class="bi bi-facebook"></i></span></a></li>
-                          <li><a target="_blank" href="https://www.instagram.com/orwa.x"><span class="ico-circle"><i
-                                  class="bi bi-instagram"></i></span></a></li>
-                          <li><a target="_blank" href="https://twitter.com/OBafaqeer"><span class="ico-circle"><i
-                                  class="bi bi-twitter"></i></span></a></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> <!--End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="copyright-box">
-            <p class="copyright">&copy; Copyright <strong>OrwaSalim</strong>. All Rights Reserved</p>
-
-          </div>
-        </div>
-      </div>
+    <div class="orbit enter" id="orbit" aria-label="Social media accounts">
+      <svg class="links" viewBox="-250 -250 500 500" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#93c5fd" stop-opacity=".2"/></linearGradient></defs><g id="lk"></g></svg>
+      <div class="ring r2"></div>
+      <div class="ring" id="ring"></div>
+      <div class="core"><img src="photo.jpg" alt="Orwa Bafaqeer"></div>
     </div>
-  </footer><!-- End  Footer -->
+  </div>
+  <div class="wrap stats">
+    <div class="rv"><b data-n="5" data-s="+ yrs">0</b><span>at Jisr, trainee to senior</span></div>
+    <div class="rv"><b data-n="480" data-s="+">0</b><span>infrastructure tasks since 2021</span></div>
+    <div class="rv"><b data-p="$" data-n="24" data-s="K+">0</b><span>estimated yearly cloud savings</span></div>
+    <div class="rv"><b data-n="181" data-s="">0</b><span>DevSecOps &amp; security tasks since 2021</span></div>
+  </div>
+</header>
 
-  <!-- <div id="preloader"></div> -->
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+<main>
+<section class="band" id="about"><div class="wrap">
+  <div class="hd rv"><span class="kick">About</span><h2>The platform under the product</h2></div>
+  <div class="grid">
+  <div class="p about rv">
+    <p>I'm a DevOps engineer who grew from trainee to Senior DevOps Engineer at Jisr, the HR and payroll platform, over five years. My work is the platform under the product: cloud infrastructure on AWS and GCP written in Terraform, Kubernetes on EKS and GKE, and GitOps delivery with Argo CD.</p>
+    <p>I care most about security and reliability that hold up in production: SOC 2 and ISO 27001 controls, short-lived credentials instead of static keys, tested backups and disaster recovery, calm incident response with an RCA that leaves a guard behind, and cost savings proven with real billing data. Lately I build AI agents that investigate incidents alongside the team.</p>
+    <p>I also enjoy teaching. I mentor junior DevOps engineers and run hands-on workshops where every trainee ships a real project from code to cloud.</p>
+  </div>
+  <div class="p focus rv">
+    <h3>What I can help with</h3>
+    <ul>
+      <li><i class="fa-solid fa-robot"></i>AI agents for operations and incident response</li>
+      <li><i class="fa-solid fa-shield-halved"></i>DevSecOps and SOC 2 / ISO 27001 controls</li>
+      <li><i class="fa-solid fa-life-ring"></i>Disaster recovery and backup strategy</li>
+      <li><i class="fa-solid fa-bell"></i>Incident response and RCAs</li>
+      <li><i class="fa-solid fa-code-branch"></i>GitOps platforms on Kubernetes and Terraform</li>
+      <li><i class="fa-solid fa-gears"></i>Automation and developer self-service</li>
+      <li><i class="fa-solid fa-chart-line"></i>Cloud cost optimization</li>
+      <li><i class="fa-solid fa-heart-pulse"></i>SRE: high availability and observability</li>
+    </ul>
+  </div>
+  </div>
+</div></section>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+<section class="band" id="work"><div class="wrap">
+  <div class="hd rv"><span class="kick">Impact</span><h2>What I deliver, area by area</h2></div>
+  <div class="hl" id="hl"></div>
+</div></section>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+<section class="band" id="experience" style="background:var(--zone)"><div class="wrap">
+  <div class="hd rv"><span class="kick">Experience</span><h2>Five years, one platform, four roles</h2></div>
+  <div class="co rv"><div class="lg">J</div><div><h3>Jisr | جسر</h3><span style="color:var(--mute)">Full-time · 5 yrs 4 mos · Saudi Arabia</span></div></div>
+  <div class="tl" id="tl"><div class="fill" id="fill"></div></div>
+</div></section>
 
+<section class="band" id="skills"><div class="wrap">
+  <div class="hd rv"><span class="kick">Skills</span><h2>Tools I build with</h2></div>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band" id="writing" style="background:var(--zone)"><div class="wrap">
+  <div class="hd rv"><span class="kick">Writing &amp; speaking</span><h2>Sharing what works in production</h2></div>
+  <div class="posts" id="posts"></div>
+  <div class="hd rv" style="margin-top:72px"><span class="kick">Certifications</span><h2>Licences &amp; certificates</h2></div>
+  <div class="certs" id="certs"></div>
+</div></section>
+</main>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <img class="rv" src="photo.jpg" alt="">
+  <h2 class="rv">Let's build something reliable</h2>
+  <p class="rv">Open to conversations about cloud platforms, DevSecOps, consulting and speaking. Based in Riyadh, Saudi Arabia. Email me, message me on WhatsApp, or connect on LinkedIn.</p>
+  <div class="soc" id="soc"></div>
+</div></section>
+<footer>© <span id="yr"></span> Orwa Bafaqeer · Riyadh, Saudi Arabia</footer>
+
+<script>
+{
+const S=[
+ {n:'LinkedIn',h:'orwa-bafaqeer',u:'https://www.linkedin.com/in/orwa-bafaqeer/',i:'fa-linkedin-in',c:'#0a66c2'},
+ {n:'GitHub',h:'Orwa-Salim',u:'https://github.com/Orwa-Salim',i:'fa-github',c:'#24292f'},
+ {n:'Medium',h:'@orwasalim',u:'https://medium.com/@orwasalim',i:'fa-medium',c:'#111'},
+ {n:'WhatsApp',h:'+967 737 773 872',u:'https://wa.me/967737773872',i:'fa-whatsapp',c:'#25d366'}];
+const J=[
+ {t:'Senior DevOps Engineer',w:'Jul 2025 – Present',now:1,d:['Lead disaster recovery: DR plan rewrite, cross-region backup audit, and Aegis, a self-hosted DR console.','Built devops-agent, an AI incident investigator on EKS with kagent, MCP servers and AWS Bedrock.','Consolidated GitOps onto a dedicated platform EKS cluster with Argo CD; imported production into Terraform.','Retired self-hosted Vault for AWS Secrets Manager; IRSA and Workload Identity Federation replace static keys.','Lead incident response and RCAs; upgrade 4 EKS clusters; mentor junior DevOps engineers.']},
+ {t:'DevOps Engineer',w:'Jun 2023 – Jun 2025',d:['Introduced GitOps with Argo CD, including sync waves for database migrations.','Moved workloads from OCI to Kubernetes on GCP; built new GKE clusters and ran Teleport on Kubernetes.','Bootstrapped Terraform modules for VPC, EKS, RDS, Argo CD and CI/CD.','WAF rate limiting, Google SSO for AWS, IRSA, Cloud SQL high availability; hired and mentored a junior engineer.','Deployed the data platform on Kubernetes: Airbyte, Dagster and Metabase.']},
+ {t:'Junior DevOps Engineer',w:'Jan 2022 – May 2023',d:['Delivered SOC 2 and ISO 27001 infrastructure controls: encryption, CloudTrail, GuardDuty, flow logs, backup tests.','Set up HashiCorp Vault and moved service secrets into it; KMS encryption for databases.','Moved APIs and workers to EKS with HPA, PodDisruptionBudgets, pod priority and liveness probes.','Ran Palo Alto firewall, WAF and VPN; New Relic APM and logs.']},
+ {t:'Trainee DevOps Engineer',w:'Sep 2021 – Dec 2021',d:['Database backups to a second region, Multi-AZ, OWASP fixes and SonarQube.']}];
+const K=[
+ ['fa-robot','AI & automation',['Claude Code','MCP servers','kagent','AWS Bedrock','Claude Agent SDK','Python','Lambda · EventBridge','Slack workflows']],
+ ['fa-shield-halved','Security & compliance',['SOC 2','ISO 27001','IRSA','Workload Identity Federation','Secrets Manager','HashiCorp Vault','KMS','WAF · Cloud Armor','Teleport','GuardDuty · CloudTrail','Palo Alto']],
+ ['fa-life-ring','Disaster recovery',['AWS Backup','Cross-region copies','PITR','Restore runbooks','Aurora · Cloud SQL','Multi-AZ']],
+ ['fa-code-branch','Platform & GitOps',['Kubernetes','EKS · GKE','Argo CD','Helm','Terraform','API Gateway','Docker','GitHub Actions','Northflank']],
+ ['fa-cloud','Cloud',['AWS','GCP','Oracle Cloud (OCI)','Site-to-site VPN','VPC design']],
+ ['fa-heart-pulse','SRE & cost',['Karpenter','CAST AI','Spot · Graviton','HPA · PDB','New Relic','Datadog','Incident RCAs']]];
+const P=[
+ {k:'Medium article',t:'AWS ALB URL Rewrite for Kubernetes: no more subdomains per service',d:'Route many microservices under one domain with Ingress and ALB path rewrite.',u:'https://medium.com/@orwasalim/introducing-aws-alb-url-rewrite-for-kubernetes-no-more-subdomains-per-service-7d0321956b01'},
+ {k:'Case study',t:'Retiring static AWS credentials from Kubernetes with IRSA + OPA Gatekeeper',d:'One ServiceAccount and IAM role per service, locked to its deployment and our own image registry.'},
+ {k:'Case study',t:'How a free AWS routing rule cut our NAT bill',d:'A VPC Gateway Endpoint for S3 took about 20% off the NAT Gateway line, checked in Cost Explorer.'},
+ {k:'Case study',t:'AWS CLI access from access keys to Google SSO',d:'Google Workspace to IAM Identity Center with SCIM and short-lived credentials.'},
+ {k:'Workshop',t:'DevOps hands-on on AWS: 4-day workshop',d:'Git, Linux, Docker, ECR, EC2 and GitHub Actions; every trainee shipped a full project. With Volunteers Foundation (مؤسسة متطوعون).'}];
+const C=[['fa-aws','AWS Certified Cloud Practitioner','A Cloud Guru · Jan 2022'],['fa-linux','Linux Professional Institute (LPI)','Linux Academy · Oct 2021'],['fa-network-wired','Cloud and TCP/IP Pre-Requisite Knowledge','DolfinED · Jan 2022'],['fa-language','English Language Diploma','Modern International Institute · Apr 2017']];
+const HL=[
+ ['fa-robot','AI for operations',['Built devops-agent, an AI incident investigator with Kubernetes access through kagent, MCP servers, cost data and a knowledge base on AWS Bedrock.','Run the AI agents on EKS with durable storage, high availability and private endpoints.','AI-flagged column anonymisation in the database backup pipeline.','Claude Code as a daily infrastructure pairing partner; custom skills and MCPs for the team.']],
+ ['fa-shield-halved','Security (DevSecOps)',['Led SOC 2 and ISO 27001 infrastructure controls: encryption, CloudTrail, GuardDuty, VPC flow logs, MFA, access reviews.','Secrets journey end to end: Vault, then Sealed Secrets, then AWS Secrets Manager, then retired Vault.','No static keys: IRSA on AWS, Workload Identity Federation on GCP, Google SSO for AWS CLI and console.','WAF managed rules and rate limiting (observe, tune, block), Cloud Armor, CSP headers, customer-managed KMS keys.','Least privilege: Teleport-brokered production and database access with session recording; org-level admin removed.']],
+ ['fa-life-ring','Disaster recovery',['Wrote the DR plan, the technical recovery guide and ran restore tests; rewrote it with a full cross-region backup audit.','Built Aegis, a self-hosted DR console: discovery, restore runbook, dry runs and live confirm.','Cross-region database copies (Aurora every 12 h to Frankfurt, Cloud SQL to GCS to OCI), PITR checks, EKS and GKE workload backups.','Priced a full DR rollout before committing.']],
+ ['fa-bell','Incident response',['Led production incidents end to end and wrote the RCAs: database failover, deleted namespace, stale images, missing queues, deleted Kafka topics.','Turned each RCA into a guard: namespace delete protection, scoped API keys, deploy pre-checks, migration-first ordering.','WAF block monitoring and alerts; error-tracking and pager links required on every production script.','An AI agent that runs the first investigation of an incident.']],
+ ['fa-code-branch','GitOps & platform',['Argo CD from first proof of concept to a dedicated platform cluster that runs every app, with sync waves and RollingSync.','Infrastructure as code: bootstrapped Terraform modules, then imported production EKS, VPC and databases.','Migrated workloads from OCI and VMs to EKS and GKE; built new GKE clusters for regional products.','API Gateway in front of private load balancers, one domain for all services with path rewrite, zero-downtime cutovers.']],
+ ['fa-gears','Automation & self-service',['Internal toolkit: queue and secret requests with approvals and Slack notifications; DevOps requests moved to Jira workflows.','Automated onboarding and offboarding, production access, preproduction and new-environment creation.','Weekly anonymised database backup pipeline: 124 GB smaller and 2.1x faster after tuning.','Preview environments per pull request with Northflank.']],
+ ['fa-chart-line','Cost optimization',['Karpenter with spot instances and right-sized nodes on dev and data clusters; CAST AI measured against Karpenter.','S3 and SQS VPC endpoints: about $270 a month cut from NAT Gateway charges, measured in Cost Explorer.','Replaced marketplace WAF rules with AWS managed rules, estimated at about $17K a year.','Stopped a runaway cross-region database export cost with a new backup pipeline.','Graviton evaluation for EKS and RDS; removed unused projects, environments and backups.']],
+ ['fa-heart-pulse','SRE & reliability',['High availability: Multi-AZ and reader instances for Aurora, Cloud SQL HA, GKE zonal to regional, Argo CD and metrics-server with replicas.','Kubernetes resilience: HPA, PodDisruptionBudgets, pod priority, liveness probes, even spread across zones.','Observability: New Relic APM and logs, Datadog database monitoring.','Planned upgrades without downtime: EKS version upgrades on 4 clusters, database maintenance windows.']]];
+const brand=new Set(['fa-aws','fa-linux']);
+const $=id=>document.getElementById(id);
+const n=S.length;
+$('ring').innerHTML=S.map((s,i)=>`<div class="slot" style="--a:${i*360/n-90}deg"><a class="node" href="${s.u}" style="--c:${s.c}" aria-label="${s.n}: ${s.h}"><i class="fa-brands ${s.i}"></i><span class="lb">${s.n}</span></a></div>`).join('');
+$('lk').innerHTML=S.map((s,i)=>{const a=(i*360/n-90)*Math.PI/180;return `<line x1="${(Math.cos(a)*95).toFixed(1)}" y1="${(Math.sin(a)*95).toFixed(1)}" x2="${(Math.cos(a)*250).toFixed(1)}" y2="${(Math.sin(a)*250).toFixed(1)}"/>`}).join('');
+$('tl').insertAdjacentHTML('beforeend',J.map(j=>`<div class="job rv${j.now?' now':''}"><h3>${j.t}</h3><div class="when">${j.w}</div><ul>${j.d.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join(''));
+$('hl').innerHTML=HL.map(([ic,t,l])=>`<div class="p lift rv"><i class="fa-solid ${ic}"></i><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('sk').innerHTML=K.map(([ic,h,l])=>`<div class="p lift rv"><h3><i class="fa-solid ${ic}"></i>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('posts').innerHTML=P.map(p=>{const tag=p.u?'a':'div';return `<${tag} class="p post lift rv"${p.u?` href="${p.u}"`:''}><small>${p.k}</small><h3>${p.t}</h3><p>${p.d}</p>${p.u?'<small class="go">Read on Medium <i class="fa-solid fa-arrow-right"></i></small>':''}</${tag}>`}).join('');
+$('certs').innerHTML=C.map(([ic,t,s])=>`<div class="p lift rv"><i class="${brand.has(ic)?'fa-brands':'fa-solid'} ${ic}"></i><div><h3>${t}</h3><small>${s}</small></div></div>`).join('');
+$('soc').innerHTML=[{n:'Location',h:'Riyadh, Saudi Arabia',i:'fa-location-dot',c:'linear-gradient(135deg,#0b2257,#3b82f6)',f:'fa-solid'},{n:'Email',h:'orwasalim@gmail.com',u:'mailto:orwasalim@gmail.com',i:'fa-envelope',c:'linear-gradient(135deg,#3b82f6,#38bdf8)',f:'fa-solid'},...S].map(s=>`<a class="rv"${s.u?` href="${s.u}"`:''}><i class="${s.f||'fa-brands'} ${s.i}" style="--c:${s.c}"></i><span>${s.n}<small>${s.h}</small></span></a>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// typed job titles
+const R=['Senior DevOps Engineer','DevSecOps Engineer','Platform & SRE Engineer','AI for Operations','Disaster Recovery Lead'];
+if(!still){let r=0,c=R[0].length,del=true;const t=$('type');
+ const tick=()=>{const w=R[r];t.textContent=w.slice(0,c);let d=del?40:80;
+  if(del&&--c<0){del=false;r=(r+1)%R.length;c=0;d=300}else if(!del&&++c>R[r].length){del=true;d=2200}
+  setTimeout(tick,d)};setTimeout(tick,2600)}
+
+// count-up stats, scroll reveals
+const count=b=>{const to=+b.dataset.n,s=b.dataset.s,p=b.dataset.p||'',t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400);b.textContent=p+Math.round(to*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(f)};still?b.textContent=p+to+s:requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b)count(b);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*90+'ms';io.observe(el)});
+
+// scroll progress, nav glass, timeline fill
+const nav=$('nav'),bar=$('bar'),tl=$('tl');
+const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;bar.style.transform=`scaleX(${y/Math.max(1,h.scrollHeight-h.clientHeight)})`;nav.classList.toggle('s',y>30);
+ const r=tl.getBoundingClientRect();tl.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// drifting network mesh behind the hero
+const cv=$('mesh'),x=cv.getContext('2d');let W=0,H=0,pts=[];
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ pts=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};
+const mo=new ResizeObserver(size);mo.observe(cv);
+const draw=()=>{x.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(125,185,255,${(1-d/130)*.35})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  x.fillStyle='rgba(150,200,255,.7)';x.beginPath();x.arc(a.x,a.y,1.6,0,7);x.fill()}
+ if(!still)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+}
+</script>
 </body>
-
 </html>
