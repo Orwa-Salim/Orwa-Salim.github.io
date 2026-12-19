@@ -39,6 +39,8 @@ nav.s{background:rgba(6,18,46,.82);backdrop-filter:blur(12px);-webkit-backdrop-f
 nav .wrap{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px max(5vw,16px)}
 nav b{font-family:"Space Grotesk";font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
 nav b img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.5)}
+.nl{display:contents}
+nav .cvl{border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;opacity:1;white-space:nowrap}nav .cvl::after{display:none}nav .cvl:hover{background:rgba(255,255,255,.12)}
 nav a{text-decoration:none;opacity:.8;padding:8px 2px;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--cyan);transform:scaleX(0);transition:transform .3s}
 nav a:hover,nav a:focus-visible{opacity:1}nav a:hover::after,nav a:focus-visible::after{transform:none}
@@ -91,7 +93,7 @@ nav a:hover,nav a:focus-visible{opacity:1}nav a:hover::after,nav a:focus-visible
 .hero .wrap>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.4s}.hero .wrap>div:first-child>*:nth-child(6){animation-delay:.5s}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
-.stats div{padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.stats div{padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .stats b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk";background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats span{color:#b8c4e2;font-size:14px}
 /* panels */
@@ -140,13 +142,13 @@ footer{text-align:center;padding:24px;color:var(--mute);font-size:14px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}.rv.in{opacity:1;transform:none}
 .rv.in.lift:hover{transform:translateY(-5px)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{width:min(100%,440px)}.about,.focus{grid-column:span 12}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){nav .nl{display:none}.node{width:54px;height:54px;margin:-27px;font-size:22px;border-radius:15px}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;padding-block:10px}nav .wrap::-webkit-scrollbar{display:none}nav b{flex:none}nav b span{display:none}nav a{flex:none}.cta .btn{flex:1 1 100%;justify-content:center}.p{padding:20px}.stats div{padding:16px}.soc a{flex:1 1 100%}.hero h1{font-size:clamp(36px,10vw,44px)}.node{width:54px;height:54px;margin:-27px;font-size:22px;border-radius:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.enter,.hero .wrap>div:first-child>*{opacity:1;transform:none}html{scroll-behavior:auto}#mesh{display:none}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
-<nav id="nav"><div class="wrap"><b><img src="photo.jpg" alt="">Orwa Bafaqeer</b><span class="nl" style="display:contents"><a href="#about">About</a><a href="#work">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#writing">Writing</a></span><a href="#contact">Contact</a></div></nav>
+<nav id="nav"><div class="wrap"><b><img src="photo.jpg" alt=""><span>Orwa Bafaqeer</span></b><span class="nl"><a href="#about">About</a><a href="#work">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#writing">Writing</a></span><a href="#contact">Contact</a><a class="cvl" href="Orwa-Bafaqeer-CV.pdf" download><i class="fa-solid fa-file-arrow-down"></i> CV</a></div></nav>
 
 <header class="band hero">
   <canvas id="mesh" aria-hidden="true"></canvas>
@@ -160,6 +162,7 @@ footer{text-align:center;padding:24px;color:var(--mute);font-size:14px}
       <div class="cta">
         <a class="btn" href="https://www.linkedin.com/in/orwa-bafaqeer/"><i class="fa-brands fa-linkedin-in"></i>Connect on LinkedIn</a>
         <a class="btn o" href="mailto:orwasalim@gmail.com"><i class="fa-solid fa-envelope"></i>orwasalim@gmail.com</a>
+        <a class="btn o" href="Orwa-Bafaqeer-CV.pdf" download><i class="fa-solid fa-file-arrow-down"></i>Download CV</a>
         <a class="btn o" href="#experience">View experience <i class="fa-solid fa-arrow-down"></i></a>
       </div>
     </div>
@@ -280,7 +283,7 @@ $('hl').innerHTML=HL.map(([ic,t,l])=>`<div class="p lift rv"><i class="fa-solid 
 $('sk').innerHTML=K.map(([ic,h,l])=>`<div class="p lift rv"><h3><i class="fa-solid ${ic}"></i>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 $('posts').innerHTML=P.map(p=>{const tag=p.u?'a':'div';return `<${tag} class="p post lift rv"${p.u?` href="${p.u}"`:''}><small>${p.k}</small><h3>${p.t}</h3><p>${p.d}</p>${p.u?'<small class="go">Read on Medium <i class="fa-solid fa-arrow-right"></i></small>':''}</${tag}>`}).join('');
 $('certs').innerHTML=C.map(([ic,t,s])=>`<div class="p lift rv"><i class="${brand.has(ic)?'fa-brands':'fa-solid'} ${ic}"></i><div><h3>${t}</h3><small>${s}</small></div></div>`).join('');
-$('soc').innerHTML=[{n:'Location',h:'Riyadh, Saudi Arabia',i:'fa-location-dot',c:'linear-gradient(135deg,#0b2257,#3b82f6)',f:'fa-solid'},{n:'Email',h:'orwasalim@gmail.com',u:'mailto:orwasalim@gmail.com',i:'fa-envelope',c:'linear-gradient(135deg,#3b82f6,#38bdf8)',f:'fa-solid'},...S].map(s=>`<a class="rv"${s.u?` href="${s.u}"`:''}><i class="${s.f||'fa-brands'} ${s.i}" style="--c:${s.c}"></i><span>${s.n}<small>${s.h}</small></span></a>`).join('');
+$('soc').innerHTML=[{n:'Location',h:'Riyadh, Saudi Arabia',i:'fa-location-dot',c:'linear-gradient(135deg,#0b2257,#3b82f6)',f:'fa-solid'},{n:'CV',h:'Download PDF',u:'Orwa-Bafaqeer-CV.pdf',i:'fa-file-arrow-down',c:'linear-gradient(135deg,#1d4ed8,#38bdf8)',f:'fa-solid',d:1},{n:'Email',h:'orwasalim@gmail.com',u:'mailto:orwasalim@gmail.com',i:'fa-envelope',c:'linear-gradient(135deg,#3b82f6,#38bdf8)',f:'fa-solid'},...S].map(s=>`<a class="rv"${s.u?` href="${s.u}"`:''}${s.d?' download':''}><i class="${s.f||'fa-brands'} ${s.i}" style="--c:${s.c}"></i><span>${s.n}<small>${s.h}</small></span></a>`).join('');
 $('yr').textContent=new Date().getFullYear();
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -305,14 +308,16 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // drifting network mesh behind the hero
 const cv=$('mesh'),x=cv.getContext('2d');let W=0,H=0,pts=[];
-const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
  pts=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};
 const mo=new ResizeObserver(size);mo.observe(cv);
 const draw=()=>{x.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
  for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(125,185,255,${(1-d/130)*.35})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
   x.fillStyle='rgba(150,200,255,.7)';x.beginPath();x.arc(a.x,a.y,1.6,0,7);x.fill()}
- if(!still)requestAnimationFrame(draw)};
-requestAnimationFrame(draw);
+ raf=(!still&&vis)?requestAnimationFrame(draw):0};
+// stop drawing while the hero is off screen: saves battery and keeps phone scrolling smooth
+let vis=true,raf=requestAnimationFrame(draw);
+const ho=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf&&!still)raf=requestAnimationFrame(draw)});ho.observe(cv);
 }
 </script>
 </body>
